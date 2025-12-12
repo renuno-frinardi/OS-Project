@@ -1,2 +1,2 @@
 # OS-Project
-OS Dev project for creating a x86_64 operating system
+OS Dev project for creating a 32-bit operating system
