@@ -59,7 +59,5 @@ src/*.bin
 src/*.o
 src/*.iso
 
-# Trash files in bin
-bin/*.bin
-src/*.o
-src/*.iso
+# Files in bin
+bin/*
