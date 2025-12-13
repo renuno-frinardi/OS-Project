@@ -5,6 +5,9 @@
 .set MAGIC,     0x1BADB002          /* 'magic number' helps on bootloader finding the header */
 .set CHECKSUM,  -(MAGIC + FLAGS)    /* checksum of above, to prove we are multiboot */
 
+/* Declaring other constant */
+.set STACK_SIZE, 16384              /* 16 KB stack */
+
 /* Declaring a multiboot header that marks a program as a kernel */
 .section .multiboot
 .align 4
@@ -16,7 +19,7 @@
 .section .bss
 .align 16
 stack_bottom:
-.skip 16384
+.skip STACK_SIZE
 stack_top:
 
 /* Defining entry point to the kernel */
