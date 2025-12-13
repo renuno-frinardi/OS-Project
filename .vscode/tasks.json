@@ -1,0 +1,111 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Kernel",
+            "type": "shell",
+            "command": "make",
+            "args": ["kernel"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build ISO",
+            "type": "shell",
+            "command": "make",
+            "args": ["iso"],
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "dependsOn": ["Build Kernel"]
+        },
+        {
+            "label": "Launch QEMU for Debugging",
+            "type": "shell",
+            "command": "echo Starting QEMU && qemu-system-i386 -s -S -kernel ${workspaceFolder}/bin/os-proj.bin",
+            "isBackground": true,
+            "dependsOn": "Build Kernel",
+            "problemMatcher": {
+                "pattern": [
+                    {
+                        "regexp": ".",
+                        "file": 1,
+                        "location": 2,
+                        "message": 3
+                    }
+                ],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".",
+                    "endsPattern": "."
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Launch QEMU ISO for Debugging",
+            "type": "shell",
+            "command": "echo Starting QEMU && qemu-system-i386 -s -S -cdrom ${workspaceFolder}/bin/os-proj.iso",
+            "isBackground": true,
+            "dependsOn": "Build ISO",
+            "problemMatcher": {
+                "pattern": [
+                    {
+                        "regexp": ".",
+                        "file": 1,
+                        "location": 2,
+                        "message": 3
+                    }
+                ],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".",
+                    "endsPattern": "."
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Exit QEMU",
+            "type": "shell",
+            "command": "pkill -9 -f 'qemu.*-s -S' || test $? -eq 1"
+        },
+        {
+            "label": "Run Kernel (No Debug)",
+            "type": "shell",
+            "command": "make",
+            "args": ["run-bin"],
+            "problemMatcher": [],
+            "dependsOn": ["Build Kernel"]
+        },
+        {
+            "label": "Run ISO (No Debug)",
+            "type": "shell",
+            "command": "make",
+            "args": ["run-iso"],
+            "problemMatcher": [],
+            "dependsOn": ["Build ISO"]
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"],
+            "problemMatcher": []
+        }
+    ]
+}
